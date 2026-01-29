@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A special Valentine's Day message for Thatelo Padi">
+    <meta name="theme-color" content="#ff6b9d">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
     <title>Will You Be My Valentine? - Thatelo Padi</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
@@ -267,25 +270,137 @@
 
         /* Responsive Design */
         @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 20px 0;
+                min-height: 100vh;
+            }
+            
             .hero-content h1 {
-                font-size: 2.5rem;
+                font-size: 2.2rem;
+                margin-bottom: 0.5rem;
+                line-height: 1.2;
             }
             
             .hero-content p {
-                font-size: 1.1rem;
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            
+            .gallery {
+                padding: 60px 0;
+            }
+            
+            .gallery h2 {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .photo-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .photo-item img {
+                height: 200px;
+            }
+            
+            .photo-caption {
+                padding: 1.5rem 1rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .message {
+                padding: 60px 0;
+            }
+            
+            .message h2 {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .message p {
+                font-size: 1rem;
+                line-height: 1.6;
+                padding: 0 10px;
+            }
+            
+            .ask {
+                padding: 60px 0;
             }
             
             .ask h2 {
-                font-size: 2.2rem;
+                font-size: 2rem;
+                margin-bottom: 2rem;
+                line-height: 1.2;
             }
             
             .buttons {
                 flex-direction: column;
                 align-items: center;
+                gap: 1rem;
+                padding: 0 20px;
             }
             
-            .photo-grid {
-                grid-template-columns: 1fr;
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 18px 30px;
+                font-size: 1.1rem;
+                touch-action: manipulation;
+            }
+            
+            .response {
+                padding: 30px 0;
+            }
+            
+            .response-content {
+                font-size: 1.2rem;
+                padding: 0 20px;
+                line-height: 1.4;
+            }
+            
+            .footer {
+                padding: 30px 0;
+            }
+            
+            .heart {
+                font-size: 16px;
+            }
+        }
+        
+        /* iPhone Pro Max specific (430px width) */
+        @media (max-width: 430px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .ask h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                font-size: 1rem;
+                padding: 16px 25px;
+            }
+        }
+        
+        /* Touch improvements for iOS */
+        @media (hover: none) and (pointer: coarse) {
+            .btn:hover {
+                transform: none;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .btn:active {
+                transform: scale(0.98);
+            }
+            
+            .photo-item:hover {
+                transform: none;
             }
         }
     </style>
@@ -385,11 +500,9 @@
     </footer>
 
     <script>
-        // Handle button responses
         function handleResponse(type) {
             const responseContent = document.getElementById('responseContent');
             
-            // Send automatic notification via Netlify
             submitToNetlify(type);
             
             if (type === 'yes') {
@@ -400,7 +513,6 @@
             } else if (type === 'no') {
                 responseContent.innerHTML = "We don't do that here 😂😂😂";
                 
-                // Hide the "no" button after 3 seconds
                 setTimeout(() => {
                     const noButton = document.getElementById('noButton');
                     if (noButton) {
@@ -413,7 +525,6 @@
                         }, 500);
                     }
                     
-                    // Also hide the response message
                     setTimeout(() => {
                         responseContent.classList.remove('show');
                     }, 1000);
@@ -421,12 +532,9 @@
             }
             
             responseContent.classList.add('show');
-            
-            // Scroll to response
             responseContent.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Submit to Netlify automatically
         function submitToNetlify(response) {
             const formData = new FormData();
             formData.append('form-name', 'valentine-response');
@@ -440,7 +548,6 @@
             }).catch(error => console.log('Form submission error:', error));
         }
 
-        // Create confetti animation
         function createConfetti() {
             const askSection = document.querySelector('.ask');
             const colors = ['#ff6b9d', '#ff8fab', '#ffc0cb', '#ff69b4', '#ff1493'];
@@ -454,7 +561,6 @@
                     confetti.style.animationDelay = Math.random() * 1 + 's';
                     askSection.appendChild(confetti);
                     
-                    // Remove confetti after animation
                     setTimeout(() => {
                         if (confetti.parentNode) {
                             confetti.remove();
@@ -464,22 +570,6 @@
             }
         }
 
-        // Add smooth scrolling for better UX
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-        // Add intersection observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -487,9 +577,8 @@
                     entry.target.style.transform = 'translateY(0)';
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.1 });
 
-        // Observe gallery items for scroll animations
         document.querySelectorAll('.photo-item').forEach(item => {
             item.style.opacity = '0';
             item.style.transform = 'translateY(30px)';
